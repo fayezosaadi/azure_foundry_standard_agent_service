@@ -1,8 +1,7 @@
 variable "network_identity" {
   type = object({
-    owner     = optional(string, "tech4life")
     workspace = string
-    iteration = optional(number, 1)
+    iteration = string
   })
 }
 
