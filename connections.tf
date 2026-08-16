@@ -68,8 +68,9 @@ resource "azapi_resource" "cosmos_connection" {
 }
 
 resource "azapi_resource" "additional_connections" {
-  for_each  = var.connections
-  type      = "Microsoft.CognitiveServices/accounts/projects/connections@2025-04-01-preview"
+  for_each = var.connections
+
+  type      = "Microsoft.CognitiveServices/accounts/projects/connections@2025-06-01"
   name      = each.key
   parent_id = azurerm_cognitive_account_project.ai_foundry_project.id
 
@@ -78,7 +79,11 @@ resource "azapi_resource" "additional_connections" {
       category = each.value.category
       target   = each.value.target
       authType = each.value.authType
-      metadata = each.value.metadata
+      metadata = {
+        ApiType    = "Azure"
+        ResourceId = each.value.target
+        # location   = var.location
+      }
     }
   }
 
