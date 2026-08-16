@@ -51,11 +51,17 @@ variable "role_assignments" {
 
 variable "connections" {
   type = map(object({
-    category    = string
-    target      = string
-    authType    = string
-    metadata    = object({})
-    credentials = optional(object({}))
+    category = string
+    target   = string
+    authType = string
+    metadata = object({
+      ApiType    = string
+      ResourceId = string
+      location   = string
+    })
+    credentials = optional(object({
+      key = string
+    }))
   }))
 
   default = {}

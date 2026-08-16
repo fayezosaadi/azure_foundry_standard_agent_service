@@ -79,11 +79,7 @@ resource "azapi_resource" "additional_connections" {
       category = each.value.category
       target   = each.value.target
       authType = each.value.authType
-      metadata = {
-        ApiType    = "Azure"
-        ResourceId = each.value.target
-        # location   = var.location
-      }
+      metadata = each.value.metadata
     }
   }
 
