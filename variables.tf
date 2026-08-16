@@ -50,11 +50,13 @@ variable "role_assignments" {
 }
 
 variable "connections" {
-  type = optional(map(object({
+  type = map(object({
     category    = string
     target      = string
     authType    = string
     metadata    = object({})
     credentials = optional(object({}))
-  })))
+  }))
+
+  default = {}
 }
