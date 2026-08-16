@@ -74,19 +74,17 @@ resource "azapi_resource" "additional_connections" {
   parent_id = azurerm_cognitive_account_project.ai_foundry_project.id
 
   body = {
-    name = each.key
-
     properties = {
       category = each.value.category
       target   = each.value.target
       authType = each.value.authType
       metadata = each.value.metadata
     }
+  }
 
-    sensitive_body = each.value.credentials == null ? {} : {
-      properties = {
-        credentials = each.value.credentials
-      }
+  sensitive_body = each.value.credentials == null ? {} : {
+    properties = {
+      credentials = each.value.credentials
     }
   }
 
