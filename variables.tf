@@ -59,4 +59,6 @@ variable "connections" {
   }))
 
   default = {}
+
+  description = "A map of connections to be created for the Foundry project."
 }
