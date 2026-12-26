@@ -4,7 +4,7 @@ default_install_hook_types:
 
 repos:
   - repo: https://github.com/terraform-docs/terraform-docs
-    rev: "v0.25.1"
+    rev: d73141fa37317d84d924366385fb2a8552c0812b
     hooks:
       - id: terraform-docs-go
         args: [ "markdown", "table", "--output-file", "README.md", "." ]

@@ -1,4 +1,16 @@
-name: pr.yml
+name: Pull request checks
+
 on:
+  pull_request:
+    branches: [ main ]
+
+concurrency:
+  group: pr-checks-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
 
 jobs:
+  validate-and-scan:
+    uses: ./.github/workflows/validate.yml
