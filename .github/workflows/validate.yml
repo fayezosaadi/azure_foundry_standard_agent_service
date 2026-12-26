@@ -1,0 +1,37 @@
+name: Validate Terraform
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Code Quality & Security
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@b9e0990d219a03df7633c93f6f005a8fecbcab22
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@37c3618610d60f92cc57cb7f7e74c2569db0fcd6
+        with:
+          terraform_version: "1.7.5"
+
+      - name: Check formatting
+        run: terraform fmt -check
+
+      - name: Initialize
+        run: terraform init -backend=false
+
+      - name: Validate code
+        run: terraform validate
+
+      - name: Setup TFLint
+        uses: terraform-linters/setup-tflint@bd0e7245fae11a8d34a7d8685532a3a56f6d1aeb
+
+      - name: Run TFLint
+        run: |
+          tflint --init
+          tflint -f compact
