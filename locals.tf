@@ -1,15 +1,16 @@
 locals {
   environment_map = {
-    "prod"    = "prd"
-    "default" = "prd"
+    "staging"    = "stg"
+    "production" = "prd"
+    "default"    = "stg"
   }
 
   workspace            = lower(var.network_identity.workspace)
   environment          = local.environment_map[terraform.workspace]
   name_suffix          = "${local.environment}${var.network_identity.iteration}"
-  account_name         = "aif-acc-${local.workspace}-${local.name_suffix}"
-  project_name         = "aif-prj-${local.workspace}-${local.name_suffix}"
-  cosmos_account_name  = "cosmos-${local.workspace}-${local.name_suffix}"
-  ai_search_name       = "srch-${local.workspace}-${local.name_suffix}"
-  storage_account_name = "st${local.workspace}${local.name_suffix}"
+  account_name         = lower("${var.ai_services_name_prefix}-${local.workspace}-${local.name_suffix}")
+  project_name         = lower("${var.project_name_prefix}-${local.workspace}-${local.name_suffix}")
+  storage_account_name = "aifstr${local.workspace}${local.name_suffix}"
+  ai_search_name       = "aif-search-${local.workspace}-${local.name_suffix}"
+  cosmos_account_name  = "aif-cosmos-${local.workspace}-${local.name_suffix}"
 }
