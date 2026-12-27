@@ -1,8 +1,7 @@
 locals {
   environment_map = {
-    "staging"    = "stg"
-    "production" = "prd"
-    "default"    = "stg"
+    "prod"    = "prd"
+    "default" = "prd"
   }
 
   workspace            = lower(var.network_identity.workspace)
