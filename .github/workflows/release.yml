@@ -12,48 +12,14 @@ permissions:
   contents: read
 
 jobs:
-  validate-and-scan:
-    uses: ./.github/workflows/validate.yml
+  validate:
+    uses: tech4life-labs/github-workflows/.github/workflows/terraform-validate.yml@41635345f18a0eadf12232d82f8a02337767800a029b07aca94d489e101d1845 # v1.0.4
 
-  tag-release:
-    name: Tag and publish release
-    needs: validate-and-scan
-    runs-on: ubuntu-latest
+  # Tags the next version, but only when the module itself changed.
+  release:
+    needs: validate
     permissions:
       contents: write
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@b9e0990d219a03df7633c93f6f005a8fecbcab22
-        with:
-          fetch-depth: 0
-
-      - name: Bump version and push tag
-        id: version
-        uses: anothrNick/github-tag-action@4ed44965e0db8dab2b466a16da04aec3cc312fd8
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          WITH_V: true
-          DEFAULT_BUMP: patch
-
-      - name: Create GitHub Release
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          TAG: ${{ steps.version.outputs.new_tag }}
-        run: |
-          if [ -z "$TAG" ]; then
-            echo "::error::The version action did not return a tag."
-            exit 1
-          fi
-          if ! git show-ref --verify --quiet "refs/tags/$TAG"; then
-            echo "No tag was created; skipping the release."
-            exit 0
-          fi
-          if [ "$(git rev-parse "refs/tags/$TAG^{commit}")" != "$GITHUB_SHA" ]; then
-            echo "The existing tag does not point to this commit; skipping the release."
-            exit 0
-          fi
-          if gh release view "$TAG" >/dev/null 2>&1; then
-            echo "Release $TAG already exists."
-          else
-            gh release create "$TAG" --verify-tag --generate-notes
-          fi
+    uses: tech4life-labs/github-workflows/.github/workflows/github-release.yml@41635345f18a0eadf12232d82f8a02337767800a029b07aca94d489e101d1845 # v1.0.4
+    with:
+      paths: "*.tf"

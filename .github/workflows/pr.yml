@@ -1,4 +1,4 @@
-name: Pull request checks
+name: Pull request
 
 on:
   pull_request:
@@ -12,5 +12,5 @@ permissions:
   contents: read
 
 jobs:
-  validate-and-scan:
-    uses: ./.github/workflows/validate.yml
+  validate:
+    uses: tech4life-labs/github-workflows/.github/workflows/terraform-validate.yml@41635345f18a0eadf12232d82f8a02337767800a029b07aca94d489e101d1845 # v1.0.4
