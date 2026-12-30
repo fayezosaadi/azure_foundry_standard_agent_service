@@ -2,21 +2,21 @@
 skip-check:
   # No private network. Access still needs a role
   - CKV2_AZURE_33  # storage
-  - CKV_AZURE_59  # storage
-  - CKV_AZURE_35 # storage
-  - CKV_AZURE_124 # AI Search
-  - CKV_AZURE_99  # Cosmos DB
-  - CKV_AZURE_101 # Cosmos DB
-  #
+  - CKV_AZURE_59   # storage
+  - CKV_AZURE_35   # storage
+  - CKV_AZURE_124  # AI Search
+  - CKV_AZURE_99   # Cosmos DB
+  - CKV_AZURE_101  # Cosmos DB
+
   #  # Azure's own encryption keys are enough
   - CKV2_AZURE_1  # storage
   - CKV_AZURE_100 # Cosmos DB
-  #
+
   # Costs extra
   - CKV_AZURE_206 # copies of storage in a second region. ZRS already keeps three in one region
   - CKV_AZURE_208 # 3 replicas of AI Search
   - CKV_AZURE_209 # 2 replicas of AI Search
-  #
+
   # Doesn't apply
   - CKV_AZURE_33  # the storage queues aren't used
   - CKV_AZURE_207 # AI Search doesn't sign in to other services
