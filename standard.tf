@@ -1,4 +1,4 @@
-# Only created when standard_agent_setup is true: your own storage for files, search indexes and conversations.
+# Only created when standard_agent_setup is true: your own storage for files, search indexes and conversations
 
 resource "azurerm_storage_account" "storage" {
   count = local.standard
